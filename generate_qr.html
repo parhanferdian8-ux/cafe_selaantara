@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilih Meja Anda — Cafe Selaantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f0c0a;
+      --surface: #1e1713;
+      --surface-2: #261d18;
+      --gold: #d9a166;
+      --gold-light: #f0c997;
+      --cream: #f5efe6;
+      --muted: #a69889;
+      --border: rgba(217, 161, 102, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(217, 161, 102, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(168, 107, 56, 0.10), transparent 45%),
+        var(--bg);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(30, 23, 19, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #8f5b2f);
+      color: #16100c;
+      font-weight: 800;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 8px 24px rgba(217, 161, 102, 0.25);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    p.sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .zone-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .zone-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 14px;
+      color: var(--cream);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zone-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .zone-btn.active {
+      background: linear-gradient(135deg, rgba(217, 161, 102, 0.22), rgba(168, 107, 56, 0.14));
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .zone-icon { font-size: 26px; }
+    .zone-title { font-size: 15px; font-weight: 700; color: #fff; }
+    .zone-desc { font-size: 11px; color: var(--muted); }
+
+    .result-box {
+      display: none;
+      margin-top: 8px;
+      padding: 22px 20px;
+      border-radius: 22px;
+      background: rgba(15, 12, 10, 0.65);
+      border: 1px solid var(--border);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .result-box.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .assigned-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #86efac;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .seat-code {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .qr-wrap {
+      background: #fff;
+      padding: 16px;
+      border-radius: 18px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .qr-hint {
+      font-size: 12.5px;
+      color: #d6c8b8;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .btn-ghost {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--gold-light);
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(217, 161, 102, 0.14);
+      border-color: var(--gold);
+    }
+
+    .url-text {
+      margin-top: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand-mark">CS</div>
+    <div class="badge">Cafe Selaantara • 2027</div>
+    <h1>Pilih Meja Anda</h1>
+    <p class="sub">Pilih area dudukmu. Sistem akan otomatis menetapkan nomor meja dan menampilkan kode QR untuk di-scan.</p>
+
+    <div class="zone-grid">
+      <button class="zone-btn" id="btnIndoor" onclick="assignSeat('Indoor')">
+        <span class="zone-icon">🛋️</span>
+        <span class="zone-title">Indoor</span>
+        <span class="zone-desc">Ruang AC • Tenang</span>
+      </button>
+
+      <button class="zone-btn" id="btnOutdoor" onclick="assignSeat('Outdoor')">
+        <span class="zone-icon">🌿</span>
+        <span class="zone-title">Outdoor</span>
+        <span class="zone-desc">Udara Terbuka • Santai</span>
+      </button>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="assigned-pill">● Meja Otomatis Terpilih</div>
+      <div class="seat-code" id="seatDisplay">Meja OUT-05 • Outdoor</div>
+
+      <div class="qr-wrap">
+        <div id="qrCanvas"></div>
+      </div>
+
+      <p class="qr-hint">
+        Arahkan kamera HP ke kode QR di atas untuk langsung membuka halaman menu <strong>Cafe Selaantara</strong> sesuai mejamu.
+      </p>
+
+      <button class="btn-ghost" id="rerollBtn" onclick="assignSeat(currentZone)">Ganti Nomor Meja Lain</button>
+
+      <div class="url-text" id="urlPreview"></div>
+    </div>
+  </div>
+
+  <script>
+    const BASE_URL = "https://parhanferdian8-ux.github.io/cafe-selaantara/";
+
+    const seatPools = {
+      Indoor: ["IN-01", "IN-02", "IN-03", "IN-04", "IN-05", "IN-06", "IN-07", "IN-08"],
+      Outdoor: ["OUT-01", "OUT-02", "OUT-03", "OUT-04", "OUT-05", "OUT-06"]
+    };
+
+    let currentZone = "";
+    let lastSeat = "";
+
+    function assignSeat(zone) {
+      currentZone = zone;
+
+      document.getElementById("btnIndoor").classList.toggle("active", zone === "Indoor");
+      document.getElementById("btnOutdoor").classList.toggle("active", zone === "Outdoor");
+
+      const pool = seatPools[zone].filter(s => s !== lastSeat);
+      const seat = pool[Math.floor(Math.random() * pool.length)];
+      lastSeat = seat;
+
+      const orderUrl = `${BASE_URL}?seat=${encodeURIComponent(seat)}&zone=${encodeURIComponent(zone)}`;
+
+      document.getElementById("seatDisplay").textContent = `Meja ${seat} • ${zone}`;
+      document.getElementById("urlPreview").textContent = orderUrl;
+
+      const qrEl = document.getElementById("qrCanvas");
+      qrEl.innerHTML = "";
+      new QRCode(qrEl, {
+        text: orderUrl,
+        width: 196,
+        height: 196,
+        colorDark: "#14100d",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      document.getElementById("resultBox").classList.add("show");
+    }
+  </script>
+</body>
+</html>
