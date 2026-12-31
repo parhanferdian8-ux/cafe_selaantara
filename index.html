@@ -3,24 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cafe Selaantara — 2027 Smart Coffee Experience</title>
+  <title>Pilih Meja Anda — Cafe Selaantara</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg: #0f0c0a;
-      --bg-soft: #17120e;
       --surface: #1e1713;
       --surface-2: #261d18;
       --gold: #d9a166;
       --gold-light: #f0c997;
       --cream: #f5efe6;
       --muted: #a69889;
-      --border: rgba(217, 161, 102, 0.16);
-      --glass: rgba(30, 23, 19, 0.78);
-      --sage: #3d7a56;
-      --danger: #d95f4c;
+      --border: rgba(217, 161, 102, 0.2);
     }
 
     * {
@@ -31,799 +28,265 @@
     }
 
     body {
+      min-height: 100vh;
       background:
-        radial-gradient(circle at 10% 10%, rgba(217, 161, 102, 0.10), transparent 35%),
-        radial-gradient(circle at 90% 80%, rgba(168, 107, 56, 0.10), transparent 40%),
+        radial-gradient(circle at 15% 15%, rgba(217, 161, 102, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(168, 107, 56, 0.10), transparent 45%),
         var(--bg);
       color: var(--cream);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(15, 12, 10, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 14px 28px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      justify-content: center;
+      padding: 24px 16px;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(30, 23, 19, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
     .brand-mark {
-      width: 42px; height: 42px; border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       background: linear-gradient(135deg, var(--gold), #8f5b2f);
-      color: #16100c; font-weight: 800; font-size: 16px;
-      display: grid; place-items: center;
-      box-shadow: 0 6px 20px rgba(217, 161, 102, 0.25);
+      color: #16100c;
+      font-weight: 800;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 8px 24px rgba(217, 161, 102, 0.25);
     }
-    .brand-name { font-family: 'Playfair Display', serif; font-size: 21px; color: var(--cream); }
-    .brand-sub { font-size: 11px; color: var(--gold-light); letter-spacing: 0.8px; text-transform: uppercase; font-weight: 600; }
 
-    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
 
-    .seat-btn {
-      display: inline-flex; align-items: center; gap: 8px;
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    p.sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .zone-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .zone-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 14px;
+      color: var(--cream);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zone-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .zone-btn.active {
+      background: linear-gradient(135deg, rgba(217, 161, 102, 0.22), rgba(168, 107, 56, 0.14));
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .zone-icon { font-size: 26px; }
+    .zone-title { font-size: 15px; font-weight: 700; color: #fff; }
+    .zone-desc { font-size: 11px; color: var(--muted); }
+
+    .result-box {
+      display: none;
+      margin-top: 8px;
+      padding: 22px 20px;
+      border-radius: 22px;
+      background: rgba(15, 12, 10, 0.65);
+      border: 1px solid var(--border);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .result-box.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .assigned-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #86efac;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .seat-code {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .qr-wrap {
+      background: #fff;
+      padding: 16px;
+      border-radius: 18px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .qr-hint {
+      font-size: 12.5px;
+      color: #d6c8b8;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .btn-ghost {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--gold-light);
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
       background: rgba(217, 161, 102, 0.14);
-      border: 1px solid rgba(217, 161, 102, 0.42);
-      color: var(--gold-light); padding: 8px 14px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;
-    }
-    .seat-btn:hover { background: var(--gold); color: #16100c; }
-
-    .eta-pill {
-      display: flex; align-items: center; gap: 9px;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border-color: var(--gold);
     }
 
-    .pulse-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: #4ade80;
-      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); animation: pulse 1.8s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
-    }
-
-    .hero-wrap { max-width: 1320px; margin: 22px auto 0; padding: 0 28px; }
-    .hero {
-      position: relative; border-radius: 26px; overflow: hidden; min-height: 235px;
-      display: flex; align-items: flex-end; justify-content: space-between;
-      flex-wrap: wrap; gap: 20px; padding: 32px; border: 1px solid var(--border);
-      background:
-        linear-gradient(90deg, rgba(15, 12, 10, 0.95) 0%, rgba(15, 12, 10, 0.68) 60%, rgba(15, 12, 10, 0.35) 100%),
-        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    .hero-content { max-width: 610px; z-index: 2; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
-      letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-light);
-      background: rgba(217, 161, 102, 0.14); border: 1px solid rgba(217, 161, 102, 0.35);
-      padding: 6px 12px; border-radius: 999px; margin-bottom: 12px;
-    }
-    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; color: #fff; margin-bottom: 8px; }
-    .hero h1 em { color: var(--gold-light); font-style: italic; }
-    .hero p { font-size: 14px; color: #d6c8b8; line-height: 1.55; }
-
-    .btn-ghost-gold {
-      background: rgba(15, 12, 10, 0.72); border: 1px solid rgba(217, 161, 102, 0.5);
-      color: var(--gold-light); padding: 11px 16px; border-radius: 12px;
-      font-size: 13px; font-weight: 700; cursor: pointer; backdrop-filter: blur(8px);
-    }
-    .btn-ghost-gold:hover { background: var(--gold); color: #16100c; }
-
-    .container {
-      max-width: 1320px; margin: 0 auto; padding: 26px 28px 60px;
-      display: grid; grid-template-columns: 1fr 370px; gap: 28px; align-items: start;
-    }
-
-    .controls-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; align-items: center; justify-content: space-between; }
-    .search-box {
-      flex: 1; min-width: 240px; display: flex; align-items: center;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 16px; gap: 10px;
-    }
-    .search-box:focus-within { border-color: var(--gold); }
-    .search-box span { font-size: 13px; color: var(--gold); font-weight: 700; }
-    .search-box input { border: none; outline: none; width: 100%; font-size: 14px; background: transparent; color: var(--cream); }
-    .search-box input::placeholder { color: #7d6f62; }
-
-    .toggle-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 10px 16px; display: flex; align-items: center; gap: 12px;
-    }
-    .toggle-text { font-size: 13px; font-weight: 600; }
-    .toggle-text small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
-
-    .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; cursor: pointer; inset: 0; background: #3a2e25; border-radius: 999px; transition: 0.25s; }
-    .slider::before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
-    .switch input:checked + .slider { background: linear-gradient(135deg, var(--gold), #a66d3b); }
-    .switch input:checked + .slider::before { transform: translateX(20px); }
-
-    .chips-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.03);
-      color: var(--muted); padding: 8px 18px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
-    }
-    .chip:hover { border-color: var(--gold); color: var(--cream); }
-    .chip.active { background: linear-gradient(135deg, var(--gold), #a8703f); color: #16100c; border-color: transparent; }
-    .result-count { font-size: 12px; color: var(--muted); font-weight: 500; }
-
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-    .menu-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s, border-color 0.25s;
-    }
-    .menu-card:hover { transform: translateY(-4px); border-color: rgba(217, 161, 102, 0.45); }
-    .menu-photo-wrap { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #140f0c; }
-    .menu-photo { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
-    .menu-card:hover .menu-photo { transform: scale(1.06); }
-
-    .badge-top {
-      position: absolute; top: 12px; left: 12px;
-      background: rgba(15, 12, 10, 0.78); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14); color: var(--gold-light);
-      font-size: 10.5px; padding: 4px 10px; border-radius: 999px; font-weight: 700;
-    }
-    .btn-ar-overlay {
-      position: absolute; bottom: 12px; right: 12px;
-      background: rgba(15, 12, 10, 0.8); backdrop-filter: blur(8px);
-      color: #fff; border: 1px solid rgba(217, 161, 102, 0.4);
-      padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-    .btn-ar-overlay:hover { background: var(--gold); color: #16100c; }
-
-    .menu-body { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
-    .menu-cat-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
-    .menu-name { font-family: 'Playfair Display', serif; font-size: 18px; color: #fff; }
-    .menu-desc { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
-
-    .nutrition-tags { display: none; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    .show-nutrition .nutrition-tags { display: flex; }
-    .tag { font-size: 10.5px; padding: 3px 8px; border-radius: 6px; background: rgba(217, 161, 102, 0.12); color: var(--gold-light); font-weight: 600; }
-    .tag.warn { background: rgba(217, 95, 76, 0.16); color: #ff9c8c; }
-
-    .menu-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
-    .price { font-size: 16px; font-weight: 800; color: var(--gold-light); }
-
-    .qty-control { display: flex; align-items: center; gap: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px 5px; }
-    .qty-btn { width: 28px; height: 28px; border: none; background: var(--gold); color: #16100c; border-radius: 8px; font-size: 15px; font-weight: 800; cursor: pointer; }
-    .qty-num { font-size: 13px; font-weight: 700; min-width: 18px; text-align: center; color: #fff; }
-
-    .cart-panel {
-      background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border); border-radius: 24px; padding: 22px;
-      position: sticky; top: 90px; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
-    }
-    .cart-panel h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: #fff; margin-bottom: 4px; }
-    .cart-sub { font-size: 12px; color: var(--gold-light); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .verified-chip { background: rgba(61, 122, 86, 0.25); border: 1px solid rgba(74, 222, 128, 0.35); color: #86efac; font-size: 10px; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
-
-    .cart-items { max-height: 260px; overflow-y: auto; border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 14px 0; margin-bottom: 16px; font-size: 13px; }
-    .cart-empty { color: var(--muted); text-align: center; padding: 22px 0; }
-    .cart-item-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; color: #efe5d8; }
-    .cart-item-row:last-child { margin-bottom: 0; }
-
-    .summary-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 14px; color: var(--muted); }
-    .summary-row strong { font-size: 22px; color: var(--gold-light); font-weight: 800; }
-
-    .swipe-track { position: relative; height: 52px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); border-radius: 999px; display: flex; align-items: center; justify-content: center; overflow: hidden; user-select: none; }
-    .swipe-text { font-size: 13px; font-weight: 600; color: var(--cream); pointer-events: none; padding-left: 26px; }
-    .swipe-handle { position: absolute; left: 4px; top: 4px; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), #a66d3b); color: #16100c; display: grid; place-items: center; font-size: 18px; font-weight: 800; cursor: grab; touch-action: none; }
-
-    .mobile-bottom { display: none; }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(8, 6, 5, 0.8); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; overflow-y: auto; }
-    .modal-backdrop.active { display: flex; }
-    .modal { width: 100%; max-width: 500px; background: var(--surface); border: 1px solid var(--border); color: var(--cream); border-radius: 24px; padding: 22px; max-height: 92vh; overflow-y: auto; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-header h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; }
-    .close-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--cream); width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; }
-
-    .seat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 16px; }
-    .seat-tile { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; cursor: pointer; }
-    .seat-tile:hover { border-color: var(--gold); }
-    .seat-tile.selected { background: rgba(217, 161, 102, 0.18); border-color: var(--gold); }
-    .seat-tile strong { display: block; font-size: 13px; color: #fff; }
-    .seat-tile span { font-size: 10.5px; color: var(--muted); }
-
-    .qr-box { background: #16110e; border: 1px solid var(--border); padding: 14px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 12px 0; }
-    .qr-payload { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; background: var(--bg-soft); padding: 7px 10px; border-radius: 8px; width: 100%; text-align: center; word-break: break-all; color: var(--gold-light); }
-
-    .tabs-mini { display: flex; gap: 8px; margin-bottom: 12px; }
-    .tab-mini { flex: 1; padding: 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
-    .tab-mini.active { background: var(--gold); color: #16100c; border-color: transparent; }
-
-    .ar-stage { height: 270px; background: radial-gradient(circle at center, #2d221b, #140f0c); border: 1px solid var(--border); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; perspective: 900px; overflow: hidden; cursor: grab; margin-bottom: 14px; }
-    .ar-photo { width: 245px; height: 185px; object-fit: cover; border-radius: 16px; box-shadow: 0 22px 40px rgba(0, 0, 0, 0.55); transition: transform 0.08s linear; pointer-events: none; }
-    .ar-hint { font-size: 11.5px; color: var(--gold-light); margin-top: 14px; background: rgba(15, 12, 10, 0.72); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; font-weight: 600; }
-
-    .split-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin: 14px 0; }
-    .split-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
-
-    .btn-primary { width: 100%; border: none; background: linear-gradient(135deg, var(--gold), #a66d3b); color: #16100c; padding: 13px; border-radius: 14px; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-top: 8px; }
-    .btn-secondary { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--cream); padding: 11px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px; }
-
-    .status-toast { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); background: var(--sage); color: #fff; padding: 12px 22px; border-radius: 999px; font-size: 13px; font-weight: 700; display: none; z-index: 80; }
-
-    @media (max-width: 980px) {
-      .container { grid-template-columns: 1fr; padding: 20px 18px 150px; }
-      .hero-wrap, .nav-inner { padding-left: 18px; padding-right: 18px; }
-      .cart-panel { display: none; }
-      .mobile-bottom {
-        display: block; position: fixed; bottom: 0; left: 0; right: 0;
-        background: rgba(20, 15, 12, 0.94); backdrop-filter: blur(16px);
-        border-top: 1px solid var(--border); padding: 14px 18px 18px;
-        border-top-left-radius: 22px; border-top-right-radius: 22px; z-index: 45;
-      }
-    }
-    @media (max-width: 560px) {
-      .eta-pill { display: none; }
-      .hero { padding: 22px; min-height: 190px; }
-      .menu-grid { grid-template-columns: 1fr; }
-      .seat-grid { grid-template-columns: repeat(2, 1fr); }
+    .url-text {
+      margin-top: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: var(--muted);
+      word-break: break-all;
     }
   </style>
 </head>
 <body>
+  <div class="card">
+    <div class="brand-mark">CS</div>
+    <div class="badge">Cafe Selaantara • 2027</div>
+    <h1>Pilih Meja Anda</h1>
+    <p class="sub">Pilih area dudukmu. Sistem akan otomatis menetapkan nomor meja dan menampilkan kode QR untuk di-scan.</p>
 
-  <div class="status-toast" id="toast">Pesanan berhasil dikirim ke barista!</div>
+    <div class="zone-grid">
+      <button class="zone-btn" id="btnIndoor" onclick="assignSeat('Indoor')">
+        <span class="zone-icon">🛋️</span>
+        <span class="zone-title">Indoor</span>
+        <span class="zone-desc">Ruang AC • Tenang</span>
+      </button>
 
-  <header class="navbar">
-    <div class="nav-inner">
-      <div class="brand">
-        <div class="brand-mark">CS</div>
-        <div>
-          <div class="brand-name">Cafe Selaantara</div>
-          <div class="brand-sub"><span id="navSeatLabel">Meja #07 • Indoor</span> • Smart Ordering 2027</div>
-        </div>
-      </div>
-      <div class="nav-right">
-        <button class="seat-btn" id="openSeatModalBtn">Pilih Tempat Duduk & QR</button>
-        <div class="eta-pill">
-          <span class="pulse-dot"></span>
-          <span id="etaHeader">Antrean: 3 pesanan • ~8 Menit</span>
-        </div>
-      </div>
+      <button class="zone-btn" id="btnOutdoor" onclick="assignSeat('Outdoor')">
+        <span class="zone-icon">🌿</span>
+        <span class="zone-title">Outdoor</span>
+        <span class="zone-desc">Udara Terbuka • Santai</span>
+      </button>
     </div>
-  </header>
 
-  <div class="hero-wrap">
-    <section class="hero">
-      <div class="hero-content">
-        <div class="hero-badge">✦ Selaantara Experience 2027</div>
-        <h1>Seduhan Terbaik untuk <em>Setiap Cerita</em></h1>
-        <p>Pilih tempat dudukmu, cocokkan QRIS fisik di meja, cek kalori & alergen, lalu geser untuk konfirmasi pesanan langsung ke barista.</p>
-      </div>
-      <div class="hero-actions">
-        <button class="btn-ghost-gold" id="heroQrBtn">Tampilkan QR Meja Ini</button>
-      </div>
-    </section>
-  </div>
+    <div class="result-box" id="resultBox">
+      <div class="assigned-pill">● Meja Otomatis Terpilih</div>
+      <div class="seat-code" id="seatDisplay">Meja OUT-05 • Outdoor</div>
 
-  <div class="container" id="app">
-    <section>
-      <div class="controls-bar">
-        <div class="search-box">
-          <span>CARI</span>
-          <input type="text" id="searchInput" placeholder="Cari kopi, matcha, pastry, atau makanan ringan..." />
-        </div>
-        <div class="toggle-card">
-          <div class="toggle-text">
-            Info Porsi, Kalori & Alergen
-            <small>Tampilkan nutrisi & pantangan</small>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="nutritionToggle" />
-            <span class="slider"></span>
-          </label>
-        </div>
+      <div class="qr-wrap">
+        <div id="qrCanvas"></div>
       </div>
 
-      <div class="chips-row">
-        <div class="chips" id="categoryChips">
-          <button class="chip active" data-cat="Semua">Semua</button>
-          <button class="chip" data-cat="Signature">Signature</button>
-          <button class="chip" data-cat="Coffee">Coffee</button>
-          <button class="chip" data-cat="Non-Coffee">Non-Coffee</button>
-          <button class="chip" data-cat="Pastry">Pastry</button>
-          <button class="chip" data-cat="Snacks">Makanan Ringan</button>
-        </div>
-        <div class="result-count" id="resultCount">Menampilkan 16 menu</div>
-      </div>
+      <p class="qr-hint">
+        Arahkan kamera HP ke kode QR di atas untuk langsung membuka halaman menu <strong>Cafe Selaantara</strong> sesuai mejamu.
+      </p>
 
-      <main class="menu-grid" id="menuGrid"></main>
-    </section>
+      <button class="btn-ghost" id="rerollBtn" onclick="assignSeat(currentZone)">Ganti Nomor Meja Lain</button>
 
-    <aside class="cart-panel">
-      <h2>Keranjang Pesanan</h2>
-      <div class="cart-sub">
-        <span id="cartSeatText">Meja #07 • Indoor</span>
-        <span class="verified-chip" id="qrStatusChip">QR Fisik Valid</span>
-      </div>
-      <div class="cart-items" id="desktopCartItems">
-        <div class="cart-empty">Belum ada menu yang dipilih.</div>
-      </div>
-      <div class="summary-row">
-        <span>Total (<span id="totalItemsD">0</span> item)</span>
-        <strong id="totalPriceD">Rp0</strong>
-      </div>
-      <div class="swipe-track" id="swipeTrackD">
-        <span class="swipe-text">Geser untuk Konfirmasi →</span>
-        <div class="swipe-handle" id="swipeHandleD">→</div>
-      </div>
-    </aside>
-  </div>
-
-  <div class="mobile-bottom">
-    <div class="summary-row">
-      <span>Total (<span id="totalItemsM">0</span> item) • <span id="mobSeatText">Meja #07</span></span>
-      <strong id="totalPriceM">Rp0</strong>
-    </div>
-    <div class="swipe-track" id="swipeTrackM">
-      <span class="swipe-text">Geser untuk Konfirmasi Pesanan →</span>
-      <div class="swipe-handle" id="swipeHandleM">→</div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="seatModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>Tempat Duduk & QR Meja</h3>
-        <button class="close-btn" id="closeSeatModal">×</button>
-      </div>
-      <div class="tabs-mini">
-        <button class="tab-mini active" id="tabSelectSeat">1. Pilih Kursi & QR</button>
-        <button class="tab-mini" id="tabScanQr">2. Scan QR Meja</button>
-      </div>
-
-      <div id="panelSelectSeat">
-        <p style="font-size:12.5px; color:var(--muted); line-height:1.5;">
-          Pilih tempat dudukmu, lalu cocokkan dengan <strong>QRIS fisik</strong> yang berdiri di meja tersebut.
-        </p>
-        <div class="seat-grid" id="seatGrid"></div>
-        <div class="qr-box">
-          <div style="width:100%; display:flex; justify-content:space-between; font-size:11px; color:var(--gold-light); text-transform:uppercase; font-weight:700;">
-            <span>QRIS Fisik Standee</span>
-            <span id="physicalQrCode">SELA-07</span>
-          </div>
-          <img
-            id="physicalQrImg"
-            src="https://images.unsplash.com/photo-1595079676339-1534801ad6cf?auto=format&fit=crop&w=700&q=80"
-            alt="Standee QRIS Fisik Meja Cafe Selaantara"
-            style="width:100%; height:170px; object-fit:cover; border-radius:12px; border:1px solid rgba(217,161,102,0.35);"
-          />
-          <div class="qr-payload" id="qrPayloadText">STAND FISIK • CAFE SELAANTARA • MEJA #07</div>
-        </div>
-        <button class="btn-primary" id="confirmPhysicalSeatBtn">Saya Sudah Scan QRIS Fisik Meja Ini</button>
-      </div>
-
-      <div id="panelScanQr" style="display:none;">
-        <p style="font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:10px;">
-          Ketik kode yang tercetak di bawah QRIS fisik meja (contoh: <code>SELA-07</code>) untuk mengunci pesanan ke mejamu.
-        </p>
-        <input
-          type="text" id="manualQrCodeInput" placeholder="Masukkan kode QRIS fisik, mis. SELA-07"
-          style="width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--bg-soft); color:var(--cream); font-size:13.5px; outline:none;"
-        />
-        <button class="btn-primary" id="verifyManualCodeBtn">Validasi Kode Meja</button>
-        <button class="btn-secondary" id="simScanBtn">Simulasi Scan Kamera (Meja Terpilih)</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="arModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="arTitle">Pratinjau 3D Menu</h3>
-        <button class="close-btn" id="closeAr">×</button>
-      </div>
-      <div class="ar-stage" id="arStage">
-        <img class="ar-photo" id="arPhoto" src="" alt="Preview Menu" />
-        <div class="ar-hint">Geser kiri/kanan untuk memutar tampilan 3D</div>
-      </div>
-      <p id="arMeta" style="font-size:13px; color:#c8b8a8; line-height:1.55;"></p>
-      <button class="btn-primary" id="closeArBtn">Tutup Pratinjau</button>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="checkoutModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>Konfirmasi & Split Bill</h3>
-        <button class="close-btn" id="closeCheckout">×</button>
-      </div>
-      <div id="orderRecap" style="font-size:13px; color:#e6d9c9; line-height:1.65;"></div>
-      <div class="split-box">
-        <div style="font-size:14px; font-weight:700; color:#fff;">Split Bill Otomatis</div>
-        <div style="font-size:12px; color:#a69889;">Bagi rata tagihan untuk rombongan satu meja:</div>
-        <div class="split-controls">
-          <span>Jumlah Orang:</span>
-          <div class="qty-control">
-            <button class="qty-btn" id="splitMinus">−</button>
-            <span class="qty-num" id="splitCount">1</span>
-            <button class="qty-btn" id="splitPlus">+</button>
-          </div>
-        </div>
-        <div style="margin-top:12px; display:flex; justify-content:space-between; font-size:14px;">
-          <span>Bayar per orang:</span>
-          <strong id="perPerson" style="color:#f0c997;">Rp0</strong>
-        </div>
-      </div>
-      <div class="qr-box" style="margin-top:0;">
-        <div style="font-size:12px; font-weight:700; color:var(--gold-light);">
-          Pembayaran via QRIS Fisik di <span id="checkoutSeatLabel">Meja #07</span>
-        </div>
-        <div class="qr-payload" id="checkoutQrisNote">Arahkan kamera e-wallet ke standee QRIS fisik meja • Nominal: Rp0</div>
-      </div>
-      <button class="btn-primary" id="payNowBtn">Konfirmasi Bayar QRIS Fisik & Kirim ke Barista</button>
+      <div class="url-text" id="urlPreview"></div>
     </div>
   </div>
 
   <script>
-    const menuData = [
-      { id: 1, name: "Selaantara Aren Latte", cat: "Signature", price: 26000, img: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80", badge: "Best Seller", desc: "Espresso house blend, susu segar, dan gula aren organik khas Selaantara.", portion: "250 ml (Dingin)", cal: "190 kkal", sugar: "Normal / Less Sugar", allergen: "Mengandung Susu" },
-      { id: 2, name: "Iced Americano Tonic", cat: "Signature", price: 27000, img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80", badge: "Refreshing", desc: "Espresso citrus blend berpadu air tonik dingin dan irisan jeruk segar.", portion: "280 ml (Dingin)", cal: "45 kkal", sugar: "Rendah Gula", allergen: "Aman (Zero Allergen)" },
-      { id: 3, name: "Pandan Coconut Latte", cat: "Signature", price: 29000, img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80", badge: "Signature", desc: "Kopi susu creamy dengan sirup pandan wangi dan sentuhan santan lembut.", portion: "260 ml (Dingin)", cal: "210 kkal", sugar: "Manis Sedang", allergen: "Mengandung Susu" },
-      { id: 4, name: "Caramel Macchiato Cloud", cat: "Coffee", price: 32000, img: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=800&q=80", badge: "Favorit", desc: "Espresso double shot dengan microfoam lembut dan saus karamel panggang.", portion: "300 ml", cal: "240 kkal", sugar: "Manis Sedang", allergen: "Mengandung Susu" },
-      { id: 5, name: "Manual Brew V60 Gayo", cat: "Coffee", price: 28000, img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80", badge: "Slow Bar", desc: "Seduhan filter arabika Gayo dengan notes cokelat hitam dan beri segar.", portion: "220 ml (Panas/Dingin)", cal: "5 kkal", sugar: "Tanpa Gula", allergen: "Aman (Zero Allergen)" },
-      { id: 6, name: "Classic Cappuccino", cat: "Coffee", price: 26000, img: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80", badge: "Classic", desc: "Espresso seimbang dengan steamed milk dan foam tebal yang halus.", portion: "220 ml (Panas)", cal: "130 kkal", sugar: "Tanpa Gula", allergen: "Mengandung Susu" },
-      { id: 7, name: "Double Espresso", cat: "Coffee", price: 20000, img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=80", badge: "Strong", desc: "Ekstraksi ganda biji kopi arabika-robusta lokal dengan crema keemasan.", portion: "60 ml (Panas)", cal: "5 kkal", sugar: "Tanpa Gula", allergen: "Aman (Zero Allergen)" },
-      { id: 8, name: "Affogato Vanilla", cat: "Coffee", price: 30000, img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80", badge: "Dessert Coffee", desc: "Es krim vanila lembut yang disiram espresso panas sesaat sebelum disajikan.", portion: "1 Cup", cal: "260 kkal", sugar: "Manis", allergen: "Mengandung Susu" },
-      { id: 9, name: "Kyoto Matcha Oat Latte", cat: "Non-Coffee", price: 30000, img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=800&q=80", badge: "Dairy-Free", desc: "Matcha ceremonial grade Jepang dipadukan dengan susu oat creamy.", portion: "250 ml", cal: "160 kkal", sugar: "Rendah Gula", allergen: "Aman (Tanpa Susu Sapi)" },
-      { id: 10, name: "Belgian Dark Chocolate", cat: "Non-Coffee", price: 28000, img: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80", badge: "Rich Cocoa", desc: "Cokelat hitam Belgia pekat yang disajikan hangat maupun dingin dengan susu.", portion: "250 ml", cal: "250 kkal", sugar: "Manis Sedang", allergen: "Mengandung Susu" },
-      { id: 11, name: "Iced Lychee Tea", cat: "Non-Coffee", price: 22000, img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80", badge: "Segar", desc: "Teh melati seduh segar dengan sirup leci dan dua buah leci utuh.", portion: "300 ml (Dingin)", cal: "95 kkal", sugar: "Manis Segar", allergen: "Aman (Zero Allergen)" },
-      { id: 12, name: "Butter Croissant", cat: "Pastry", price: 22000, img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80", badge: "Fresh Oven", desc: "Pastry renyah berlapis dengan aroma mentega Prancis asli, dipanggang tiap pagi.", portion: "1 Pcs (85 gr)", cal: "280 kkal", sugar: "Rendah Gula", allergen: "Gluten & Susu" },
-      { id: 13, name: "Pain au Chocolat", cat: "Pastry", price: 25000, img: "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=800&q=80", badge: "Favorit", desc: "Pastry berlapis renyah dengan isian dua batang cokelat hitam lumer.", portion: "1 Pcs (95 gr)", cal: "320 kkal", sugar: "Manis Sedang", allergen: "Gluten & Susu" },
-      { id: 14, name: "Classic Tiramisu Slice", cat: "Pastry", price: 34000, img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80", badge: "Chef Pick", desc: "Layer ladyfinger beraroma espresso dengan krim mascarpone lembut.", portion: "1 Slice", cal: "340 kkal", sugar: "Manis", allergen: "Gluten, Susu & Telur" },
-      { id: 15, name: "Truffle French Fries", cat: "Snacks", price: 28000, img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80", badge: "Sharing", desc: "Kentang goreng renyah berbalut minyak truffle dan taburan keju parmesan.", portion: "200 gr", cal: "360 kkal", sugar: "Gurih", allergen: "Mengandung Susu" },
-      { id: 16, name: "Grilled Chicken Sandwich", cat: "Snacks", price: 38000, img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80", badge: "Mengenyangkan", desc: "Roti sourdough panggang isi ayam panggang, selada segar, dan saus madu mustard.", portion: "1 Porsi (2 Potong)", cal: "420 kkal", sugar: "Gurih", allergen: "Gluten & Telur" }
-    ];
+    const BASE_URL = "https://parhanferdian8-ux.github.io/cafe-selaantara/";
 
-    const seats = [
-      { code: "SELA-01", label: "Meja #01", zone: "Indoor", codeNum: "01" },
-      { code: "SELA-02", label: "Meja #02", zone: "Indoor", codeNum: "02" },
-      { code: "SELA-04", label: "Meja #04", zone: "Bar Counter", codeNum: "04" },
-      { code: "SELA-07", label: "Meja #07", zone: "Indoor", codeNum: "07" },
-      { code: "SELA-09", label: "Meja #09", zone: "Sofa Lounge", codeNum: "09" },
-      { code: "SELA-12", label: "Meja #12", zone: "Outdoor", codeNum: "12" }
-    ];
-
-    const cart = {};
-    let currentCat = "Semua";
-    let splitPeople = 1;
-    let queueCount = 3;
-    let selectedSeat = seats[3];
-    let qrValidated = true;
-
-    (function applySeatFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const seatParam = (params.get("seat") || params.get("table") || "").trim().toUpperCase();
-      const zoneParam = (params.get("zone") || "").trim();
-      if (!seatParam) return;
-
-      const matched = seats.find(
-        (s) => s.code === seatParam || s.codeNum === seatParam || s.label.toUpperCase() === seatParam
-      );
-      if (matched) {
-        selectedSeat = zoneParam ? { ...matched, zone: zoneParam } : matched;
-        qrValidated = true;
-      } else {
-        selectedSeat = { code: seatParam, label: `Meja ${seatParam}`, zone: zoneParam || "Area Cafe", codeNum: seatParam };
-        qrValidated = true;
-      }
-    })();
-
-    const formatRp = (num) => "Rp" + num.toLocaleString("id-ID");
-    const menuGridEl = document.getElementById("menuGrid");
-    const appEl = document.getElementById("app");
-    const searchInput = document.getElementById("searchInput");
-
-    function showToast(msg, duration = 2600) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.style.display = "block";
-      setTimeout(() => { toast.style.display = "none"; }, duration);
-    }
-
-    function renderMenu() {
-      const q = searchInput.value.toLowerCase();
-      const filtered = menuData.filter(item => {
-        const matchCat = currentCat === "Semua" || item.cat === currentCat;
-        const matchSearch = item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
-        return matchCat && matchSearch;
-      });
-
-      document.getElementById("resultCount").textContent =
-        `Menampilkan ${filtered.length} menu ${currentCat === "Semua" ? "" : "• " + currentCat}`;
-
-      menuGridEl.innerHTML = filtered.map(item => {
-        const qty = cart[item.id] || 0;
-        return `
-          <article class="menu-card">
-            <div class="menu-photo-wrap">
-              <img class="menu-photo" src="${item.img}" alt="${item.name}" loading="lazy" />
-              <span class="badge-top">${item.badge}</span>
-              <button class="btn-ar-overlay" onclick="openAR(${item.id})">Lihat 3D / AR</button>
-            </div>
-            <div class="menu-body">
-              <div>
-                <div class="menu-cat-label">${item.cat}</div>
-                <div class="menu-name">${item.name}</div>
-                <div class="menu-desc">${item.desc}</div>
-                <div class="nutrition-tags">
-                  <span class="tag">${item.portion}</span>
-                  <span class="tag">${item.cal}</span>
-                  <span class="tag">${item.sugar}</span>
-                  <span class="tag ${item.allergen.includes('Aman') ? '' : 'warn'}">${item.allergen}</span>
-                </div>
-              </div>
-              <div class="menu-footer">
-                <div class="price">${formatRp(item.price)}</div>
-                <div class="qty-control">
-                  <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
-                  <span class="qty-num">${qty}</span>
-                  <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function changeQty(id, delta) {
-      cart[id] = Math.max(0, (cart[id] || 0) + delta);
-      updateTotals();
-      renderMenu();
-    }
-
-    function getCartSummary() {
-      let totalItems = 0, totalPrice = 0;
-      const items = [];
-      for (const item of menuData) {
-        const q = cart[item.id] || 0;
-        if (q > 0) {
-          totalItems += q;
-          totalPrice += q * item.price;
-          items.push({ ...item, qty: q });
-        }
-      }
-      return { totalItems, totalPrice, items };
-    }
-
-    function updateTotals() {
-      const { totalItems, totalPrice, items } = getCartSummary();
-      document.getElementById("totalItemsD").textContent = totalItems;
-      document.getElementById("totalPriceD").textContent = formatRp(totalPrice);
-      document.getElementById("totalItemsM").textContent = totalItems;
-      document.getElementById("totalPriceM").textContent = formatRp(totalPrice);
-
-      const desktopCartEl = document.getElementById("desktopCartItems");
-      desktopCartEl.innerHTML = items.length === 0
-        ? `<div class="cart-empty">Belum ada menu yang dipilih.</div>`
-        : items.map(i => `<div class="cart-item-row"><span>${i.name} × ${i.qty}</span><strong>${formatRp(i.price * i.qty)}</strong></div>`).join("");
-      updateSplit();
-    }
-
-    function updateSplit() {
-      const { totalPrice } = getCartSummary();
-      const perPerson = Math.ceil(totalPrice / splitPeople);
-      document.getElementById("splitCount").textContent = splitPeople;
-      document.getElementById("perPerson").textContent = formatRp(perPerson);
-      document.getElementById("checkoutSeatLabel").textContent = `${selectedSeat.label} (${selectedSeat.code})`;
-      document.getElementById("checkoutQrisNote").textContent =
-        `Bayar di standee QRIS fisik ${selectedSeat.label} • Total ${formatRp(totalPrice)} (${formatRp(perPerson)}/org)`;
-    }
-
-    // Seat & QRIS Fisik
-    const seatModal = document.getElementById("seatModal");
-    function renderSeats() {
-      document.getElementById("seatGrid").innerHTML = seats.map(s => `
-        <div class="seat-tile ${s.code === selectedSeat.code ? "selected" : ""}" onclick="pickSeat('${s.code}')">
-          <strong>${s.label}</strong>
-          <span>${s.zone} • ${s.code}</span>
-        </div>
-      `).join("");
-      updateSeatUI();
-    }
-
-    function pickSeat(code) {
-      const found = seats.find(s => s.code === code);
-      if (!found) return;
-      selectedSeat = found;
-      qrValidated = false;
-      renderSeats();
-    }
-
-    function updateSeatUI() {
-      const text = `${selectedSeat.label} • ${selectedSeat.zone}`;
-      document.getElementById("navSeatLabel").textContent = text;
-      document.getElementById("cartSeatText").textContent = text;
-      document.getElementById("mobSeatText").textContent = selectedSeat.label;
-      document.getElementById("physicalQrCode").textContent = selectedSeat.code;
-      document.getElementById("qrPayloadText").textContent =
-        `STAND FISIK • CAFE SELAANTARA • ${selectedSeat.label.toUpperCase()} (${selectedSeat.code})`;
-
-      const chip = document.getElementById("qrStatusChip");
-      chip.textContent = qrValidated ? "QR Fisik Valid" : "Perlu Scan QR Fisik";
-      chip.style.background = qrValidated ? "rgba(61, 122, 86, 0.25)" : "rgba(217, 161, 102, 0.2)";
-      chip.style.color = qrValidated ? "#86efac" : "#f0c997";
-      chip.style.borderColor = qrValidated ? "rgba(74, 222, 128, 0.35)" : "rgba(217, 161, 102, 0.45)";
-      updateSplit();
-    }
-
-    function openSeatModal(tab = "select") {
-      const isScan = tab === "scan";
-      document.getElementById("tabSelectSeat").classList.toggle("active", !isScan);
-      document.getElementById("tabScanQr").classList.toggle("active", isScan);
-      document.getElementById("panelSelectSeat").style.display = isScan ? "none" : "block";
-      document.getElementById("panelScanQr").style.display = isScan ? "block" : "none";
-      seatModal.classList.add("active");
-    }
-
-    document.getElementById("openSeatModalBtn").onclick = () => openSeatModal("select");
-    document.getElementById("heroQrBtn").onclick = () => openSeatModal("select");
-    document.getElementById("closeSeatModal").onclick = () => seatModal.classList.remove("active");
-    document.getElementById("tabSelectSeat").onclick = () => openSeatModal("select");
-    document.getElementById("tabScanQr").onclick = () => openSeatModal("scan");
-
-    function validateSeatSession(msg) {
-      qrValidated = true;
-      updateSeatUI();
-      seatModal.classList.remove("active");
-      showToast(msg);
-    }
-
-    document.getElementById("confirmPhysicalSeatBtn").onclick = () =>
-      validateSeatSession(`QRIS fisik ${selectedSeat.label} (${selectedSeat.code}) terkonfirmasi!`);
-    document.getElementById("simScanBtn").onclick = () =>
-      validateSeatSession(`Scan kamera berhasil untuk ${selectedSeat.label}!`);
-    document.getElementById("verifyManualCodeBtn").onclick = () => {
-      const raw = document.getElementById("manualQrCodeInput").value.trim().toUpperCase();
-      const matched = seats.find(s => s.code === raw || s.codeNum === raw);
-      if (matched) {
-        selectedSeat = matched;
-        renderSeats();
-        validateSeatSession(`Kode ${matched.code} valid • ${matched.label} aktif.`);
-      } else {
-        alert("Kode belum cocok. Coba misalnya SELA-07 atau SELA-04.");
-      }
+    const seatPools = {
+      Indoor: ["IN-01", "IN-02", "IN-03", "IN-04", "IN-05", "IN-06", "IN-07", "IN-08"],
+      Outdoor: ["OUT-01", "OUT-02", "OUT-03", "OUT-04", "OUT-05", "OUT-06"]
     };
 
-    // Filters & Toggles
-    document.querySelectorAll(".chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-        btn.classList.add("active");
-        currentCat = btn.dataset.cat;
-        renderMenu();
+    let currentZone = "";
+    let lastSeat = "";
+
+    function assignSeat(zone) {
+      currentZone = zone;
+
+      document.getElementById("btnIndoor").classList.toggle("active", zone === "Indoor");
+      document.getElementById("btnOutdoor").classList.toggle("active", zone === "Outdoor");
+
+      const pool = seatPools[zone].filter(s => s !== lastSeat);
+      const seat = pool[Math.floor(Math.random() * pool.length)];
+      lastSeat = seat;
+
+      const orderUrl = `${BASE_URL}?seat=${encodeURIComponent(seat)}&zone=${encodeURIComponent(zone)}`;
+
+      document.getElementById("seatDisplay").textContent = `Meja ${seat} • ${zone}`;
+      document.getElementById("urlPreview").textContent = orderUrl;
+
+      const qrEl = document.getElementById("qrCanvas");
+      qrEl.innerHTML = "";
+      new QRCode(qrEl, {
+        text: orderUrl,
+        width: 196,
+        height: 196,
+        colorDark: "#14100d",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
       });
-    });
-    searchInput.addEventListener("input", renderMenu);
-    document.getElementById("nutritionToggle").addEventListener("change", (e) => {
-      appEl.classList.toggle("show-nutrition", e.target.checked);
-    });
 
-    setInterval(() => {
-      const delta = Math.random() > 0.5 ? 1 : -1;
-      queueCount = Math.min(7, Math.max(1, queueCount + delta));
-      document.getElementById("etaHeader").textContent = `Antrean: ${queueCount} pesanan • ~${queueCount * 2 + 2} Menit`;
-    }, 6000);
-
-    // 3D AR Preview
-    const arModal = document.getElementById("arModal");
-    const arPhoto = document.getElementById("arPhoto");
-    let rotY = 0, isDraggingAR = false, startXAR = 0;
-
-    function openAR(id) {
-      const item = menuData.find(m => m.id === id);
-      document.getElementById("arTitle").textContent = `Pratinjau 3D: ${item.name}`;
-      arPhoto.src = item.img;
-      document.getElementById("arMeta").textContent =
-        `Estimasi Porsi: ${item.portion} • Kalori: ${item.cal} • Gula: ${item.sugar} • Alergen: ${item.allergen}`;
-      rotY = 0;
-      arPhoto.style.transform = `rotateY(0deg)`;
-      arModal.classList.add("active");
+      document.getElementById("resultBox").classList.add("show");
     }
-
-    const arStage = document.getElementById("arStage");
-    arStage.addEventListener("pointerdown", (e) => { isDraggingAR = true; startXAR = e.clientX; });
-    window.addEventListener("pointermove", (e) => {
-      if (!isDraggingAR) return;
-      rotY += (e.clientX - startXAR) * 1.1;
-      startXAR = e.clientX;
-      arPhoto.style.transform = `rotateY(${rotY}deg) scale(1.04)`;
-    });
-    window.addEventListener("pointerup", () => { isDraggingAR = false; });
-    document.getElementById("closeAr").onclick = () => arModal.classList.remove("active");
-    document.getElementById("closeArBtn").onclick = () => arModal.classList.remove("active");
-
-    // Swipe-to-Order
-    function setupSwipe(trackId, handleId) {
-      const track = document.getElementById(trackId);
-      const handle = document.getElementById(handleId);
-      let swiping = false, startX = 0;
-      const reset = () => {
-        handle.style.transition = "transform 0.2s";
-        handle.style.transform = "translateX(0px)";
-      };
-      handle.addEventListener("pointerdown", (e) => {
-        if (getCartSummary().totalItems === 0) {
-          alert("Pilih minimal 1 menu terlebih dahulu ya!");
-          return;
-        }
-        swiping = true;
-        startX = e.clientX;
-        handle.style.transition = "none";
-        handle.setPointerCapture(e.pointerId);
-      });
-      handle.addEventListener("pointermove", (e) => {
-        if (!swiping) return;
-        const maxX = track.clientWidth - handle.clientWidth - 8;
-        const dx = Math.max(0, Math.min(maxX, e.clientX - startX));
-        handle.style.transform = `translateX(${dx}px)`;
-        if (dx >= maxX * 0.9) {
-          swiping = false;
-          openCheckout();
-          setTimeout(reset, 300);
-        }
-      });
-      handle.addEventListener("pointerup", () => { if (!swiping) return; swiping = false; reset(); });
-    }
-    setupSwipe("swipeTrackD", "swipeHandleD");
-    setupSwipe("swipeTrackM", "swipeHandleM");
-
-    // Checkout & Split Bill
-    const checkoutModal = document.getElementById("checkoutModal");
-    function openCheckout() {
-      if (!qrValidated) {
-        alert("Konfirmasi atau scan QRIS fisik di mejamu dulu sebelum memesan.");
-        openSeatModal("scan");
-        return;
-      }
-      const { items, totalPrice } = getCartSummary();
-      document.getElementById("orderRecap").innerHTML =
-        items.map(i => `• ${i.name} × ${i.qty} = <strong>${formatRp(i.price * i.qty)}</strong>`).join("<br>") +
-        `<div style="margin-top:8px; border-top:1px dashed rgba(217,161,102,0.3); padding-top:8px;">Total Tagihan: <strong style="color:#f0c997;">${formatRp(totalPrice)}</strong></div>`;
-      splitPeople = 1;
-      updateSplit();
-      checkoutModal.classList.add("active");
-    }
-
-    document.getElementById("splitMinus").onclick = () => { splitPeople = Math.max(1, splitPeople - 1); updateSplit(); };
-    document.getElementById("splitPlus").onclick = () => { splitPeople = Math.min(12, splitPeople + 1); updateSplit(); };
-    document.getElementById("closeCheckout").onclick = () => checkoutModal.classList.remove("active");
-    document.getElementById("payNowBtn").onclick = () => {
-      checkoutModal.classList.remove("active");
-      showToast(`Pesanan ${selectedSeat.label} dikirim ke barista!`, 3000);
-      for (const k in cart) cart[k] = 0;
-      updateTotals();
-      renderMenu();
-    };
-
-    renderSeats();
-    renderMenu();
-    updateTotals();
   </script>
 </body>
 </html>
